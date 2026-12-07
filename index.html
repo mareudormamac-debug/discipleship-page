@@ -229,6 +229,103 @@ h1 { font-size: clamp(2rem, 5vw, 3.35rem); }
 }
 @keyframes gold-shine { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { .panel h1 { animation: none; } }
+/* Zones: each zone is a tap-to-open card with its own colour tint */
+.zones { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); align-items: start; }
+.zone { --zc: #3b4cc0; border: 1px solid color-mix(in srgb, var(--zc) 35%, var(--line)); border-radius: .5rem; min-width: 0;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--zc) 26%, var(--surface)) 0%, color-mix(in srgb, var(--zc) 8%, var(--surface)) 55%, var(--surface) 100%);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--zc) 14%, transparent); transition: box-shadow .2s, transform .2s; }
+.zone:hover { transform: translateY(-2px); box-shadow: 0 12px 26px color-mix(in srgb, var(--zc) 24%, transparent); }
+.zone[open] { background: linear-gradient(145deg, color-mix(in srgb, var(--zc) 34%, var(--surface)) 0%, color-mix(in srgb, var(--zc) 12%, var(--surface)) 60%, var(--surface) 100%); }
+.zone summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: .15rem .75rem; align-items: center; padding: 1rem 1.1rem; min-height: 3.5rem; border-radius: .5rem; }
+.zone summary::-webkit-details-marker { display: none; }
+.zone summary:focus-visible { outline: 3px solid var(--cta-ring); outline-offset: 2px; }
+.zone .zn { font-weight: 700; font-size: 1.15rem; color: var(--fg); }
+.zone .zl { grid-column: 1; color: var(--muted); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+.zone .zh { grid-column: 1; font-weight: 600; color: var(--fg); overflow-wrap: anywhere; }
+.zone .chev { grid-row: 1 / span 3; grid-column: 2; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--zc) 30%, var(--surface)); color: var(--fg); font-size: .8rem; transition: transform .2s; }
+.zone[open] .chev { transform: rotate(180deg); }
+.zone .zbody { padding: 0 1.1rem 1.1rem; display: grid; gap: .6rem; }
+.dist { background: var(--surface); border: 1px solid color-mix(in srgb, var(--zc) 25%, var(--line)); border-radius: .375rem; padding: .7rem .85rem; display: grid; gap: .1rem; min-width: 0; }
+.dist b { color: var(--fg); }
+.dist span { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+.dist .dh { color: var(--fg); font-weight: 600; font-size: .95rem; }
+.zempty { color: var(--muted); font-size: .92rem; }
+/* Church cards, church data tables and the consolidated report */
+.church { border: 1px solid color-mix(in srgb, var(--zc) 22%, var(--line)); border-radius: .3rem; background: color-mix(in srgb, var(--zc) 9%, var(--surface)); min-width: 0; }
+.church > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: .05rem .6rem; align-items: center; padding: .55rem .65rem; min-height: 2.75rem; }
+.church > summary::-webkit-details-marker { display: none; }
+.church > summary::after { content: "▾"; grid-column: 2; grid-row: 1 / span 2; color: var(--muted); transition: transform .2s; }
+.church[open] > summary::after { transform: rotate(180deg); }
+.church > summary:focus-visible { outline: 3px solid var(--cta-ring); outline-offset: 2px; }
+.church strong { color: var(--fg); font-size: .95rem; font-weight: 600; overflow-wrap: anywhere; }
+.church small { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.cbody { padding: 0 .65rem .75rem; display: grid; gap: .5rem; }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: .3rem; background: var(--surface); }
+table.ct { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .85rem; font-variant-numeric: tabular-nums; }
+table.ct th, table.ct td { padding: .45rem .55rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; color: var(--fg); }
+table.ct thead th { background: color-mix(in srgb, var(--zc, #3b4cc0) 16%, var(--surface)); font-weight: 600; font-size: .78rem; letter-spacing: .03em; }
+table.ct td.n, table.ct th.n { text-align: right; white-space: nowrap; }
+table.ct tbody th { font-weight: 600; white-space: nowrap; }
+table.ct tr.tot td, table.ct tr.tot th { font-weight: 700; background: color-mix(in srgb, var(--zc, #3b4cc0) 10%, var(--surface)); border-bottom: 0; }
+table.ct .nm div { padding: .05rem 0; overflow-wrap: anywhere; }
+table.ct .none { color: var(--muted); }
+.ctnote { color: var(--muted); font-size: .8rem; }
+.rsum { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin-bottom: 1rem; }
+.rsum .card h3 { font-size: 1rem; }
+.rsum dl { display: grid; grid-template-columns: 1fr auto; gap: .2rem .75rem; margin: 0; font-variant-numeric: tabular-nums; }
+.rsum dt { color: var(--muted); } .rsum dd { margin: 0; text-align: right; font-weight: 600; }
+.rsum .gt dt, .rsum .gt dd { border-top: 1px solid var(--line); padding-top: .25rem; color: var(--fg); font-weight: 700; }
+#report table.ct { min-width: 46rem; }
+#report table.ct tbody th { position: sticky; left: 0; background: var(--surface); z-index: 1; white-space: normal; min-width: 9rem; }
+#report tr.dsub th, #report tr.dsub td { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); font-weight: 700; }
+#report tr.zgrand th, #report tr.zgrand td { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .church > summary::after { transition: none; } }
+.fl { display: grid; gap: .25rem; color: var(--muted); font-size: .8rem; min-width: 0; }
+.cform input[type=text], .cform textarea, #io-box { font: inherit; font-size: .9rem; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: .3rem; padding: .5rem .6rem; width: 100%; min-width: 0; }
+.cform textarea, #io-box { resize: vertical; }
+.cform fieldset { border: 1px solid var(--line); border-radius: .3rem; margin: 0; padding: .5rem .6rem .65rem; min-width: 0; }
+.cform legend { font-weight: 700; color: var(--fg); padding: 0 .3rem; }
+.cform { display: grid; gap: .6rem; }
+.ecols { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+.erow { display: flex; gap: .5rem; flex-wrap: wrap; }
+.ebtn { font: inherit; font-size: .9rem; font-weight: 600; min-height: 2.5rem; padding: .4rem .9rem; border-radius: .3rem; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.ebtn.pri { background: var(--cta); border-color: var(--cta); color: #fff; }
+.ebtn:focus-visible, .linkbtn:focus-visible { outline: 3px solid var(--cta-ring); outline-offset: 2px; }
+.rdet { display: grid; gap: .6rem; }
+.rdet > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2.75rem; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--surface); color: var(--fg); font-weight: 600; }
+.rdet > summary::-webkit-details-marker { display: none; }
+.rdet > summary::after { content: "▾"; color: var(--muted); transition: transform .2s; }
+.rdet[open] > summary::after { transform: rotate(180deg); }
+.rdet > summary:focus-visible { outline: 3px solid var(--cta-ring); outline-offset: 2px; }
+/* Report summary cards: tinted like the zone cards */
+.rsum .card { --zc: #2563eb; border-color: color-mix(in srgb, var(--zc) 35%, var(--line)); gap: .5rem;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--zc) 28%, var(--surface)) 0%, color-mix(in srgb, var(--zc) 9%, var(--surface)) 58%, var(--surface) 100%);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--zc) 16%, transparent); }
+.rsum .card:nth-child(1) { --zc: #2563eb; }
+.rsum .card:nth-child(2) { --zc: #0e9f6e; }
+.rsum .card:nth-child(3) { --zc: #d99a0b; }
+.rsum .card:nth-child(4) { --zc: #7c3aed; }
+.rsum .card h3 { display: inline-block; justify-self: start; padding: .15rem .65rem; border-radius: 999px; font-size: .9rem; letter-spacing: .02em; color: var(--fg); background: color-mix(in srgb, var(--zc) 30%, var(--surface)); }
+.rsum dl { gap: .3rem 0; } .rsum dd { padding-left: .75rem; } .rsum dd.gt { padding-top: .15rem; }
+.rsum .gt { border-top: 1px solid color-mix(in srgb, var(--zc) 40%, var(--line)); }
+.rsum dd.gt { font-size: 1.5rem; line-height: 1.1; color: var(--fg); }
+
+
+#report-tools { display: grid; gap: .6rem; margin-bottom: 1rem; padding: .85rem 1rem; border: 1px dashed var(--accent); border-radius: .4rem; background: var(--surface); }
+#report-tools[hidden] { display: none; }
+#io-msg { color: var(--muted); font-size: .85rem; min-height: 1.2em; }
+.linkbtn { font: inherit; background: none; border: 0; padding: .35rem .2rem; color: var(--muted); text-decoration: underline; cursor: pointer; }
+
+
+.dist .chl { margin: .6rem 0 .25rem; color: var(--muted); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.churches { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.churches li { display: grid; gap: .05rem; padding: .5rem .65rem; border-radius: .3rem; background: color-mix(in srgb, var(--zc) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--zc) 18%, var(--line)); min-width: 0; }
+.churches strong { color: var(--fg); font-size: .95rem; font-weight: 600; overflow-wrap: anywhere; }
+.churches small { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+
+.z1 { --zc: #2563eb; } .z2 { --zc: #c4171b; } .z3 { --zc: #0e9f6e; } .z4 { --zc: #d99a0b; } .z5 { --zc: #7c3aed; } .z6 { --zc: #0891b2; }
+@media (prefers-reduced-motion: reduce) { .zone, .zone .chev { transition: none; } .zone:hover { transform: none; } }
+
 .panel .verse { max-width: 52rem; font-size: clamp(1rem, 2vw, 1.12rem); }
 .hero img, figure img { border-radius: 1rem; }
 .hero img { box-shadow: 0 12px 30px rgba(24,29,79,.12); }
@@ -322,6 +419,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d5a94e; outline-offs
     <a href="#manuals">Manuals</a>
     <a href="#calendar">Calendar</a>
     <a href="#children">Children’s</a>
+    <a href="#zones">Zones</a>
+    <a href="#report">Report</a>
     <a href="#contact">Contact</a>
   </nav>
 
@@ -399,7 +498,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d5a94e; outline-offs
           </ol>
         </div>
       </article>
-      <article class="card"><h3>KID Movement</h3><p class="meta">Kabataan Iwas Droga Movement. One team, one advocacy.</p><a class="ext" href="https://www.facebook.com/profile.php?id=61591304165220" target="_blank" rel="noopener"><span class="ext-n">Tap to visit</span><span class="ext-t">Follow ELITE on Facebook</span></a><a class="ext" href="https://www.facebook.com/kidmovement" target="_blank" rel="noopener"><span class="ext-n">Tap to visit</span><span class="ext-t">Follow KID Movement on Facebook</span></a>
+      <article class="card"><h3>KID Movement</h3><p class="meta">Kabataan Iwas Droga Movement. One team, one advocacy.</p><a class="ext" href="https://www.facebook.com/kidmovement" target="_blank" rel="noopener"><span class="ext-n">Tap to visit</span><span class="ext-t">Follow KID Movement on Facebook</span></a><a class="ext" href="https://www.facebook.com/profile.php?id=61591304165220" target="_blank" rel="noopener"><span class="ext-n">Tap to visit</span><span class="ext-t">Follow ELITE on Facebook</span></a>
         <figure class="ad">
           <video id="elite-video" controls playsinline preload="metadata" poster="elite-poster.jpg" aria-label="ELITE video ad"><source src="elite-ad.mp4" type="video/mp4">Your browser can’t play this video.</video>
           <figcaption>Watch the ELITE video ad (1 min)</figcaption>
@@ -466,6 +565,70 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d5a94e; outline-offs
 
 
 
+  <section id="zones">
+    <h2>Zones</h2>
+    <p class="sub">Six zones, each led by a zone head. Tap a zone to open it.</p>
+    <div class="zones">
+      <details class="zone z1">
+        <summary><span class="zn">Zone 1</span><span class="zl">Zone Head</span><span class="zh">Name to be added</span><span class="chev" aria-hidden="true">▼</span></summary>
+        <div class="zbody"><p class="zempty">Districts will be added soon.</p></div>
+      </details>
+      <details class="zone z2">
+        <summary><span class="zn">Zone 2</span><span class="zl">Zone Head</span><span class="zh">Ptr. Margielyn Eunice Dorcas M. Alegado</span><span class="chev" aria-hidden="true">▼</span></summary>
+        <div class="zbody">
+          <div class="dist"><b>District 1</b><span>District Head</span><span class="dh">Anna Leah Jacob</span>
+            <div class="chmount" data-d="2-1"></div>
+          </div>
+          <div class="dist"><b>District 2</b><span>District In-Charge</span><span class="dh">Ptr. Joelly Durado</span>
+            <div class="chmount" data-d="2-2"></div>
+          </div>
+          <div class="dist"><b>District 3</b><span>District Head</span><span class="dh">Ptr. Suzette Cabarubias</span>
+            <div class="chmount" data-d="2-3"></div>
+          </div>
+        </div>
+      </details>
+      <details class="zone z3">
+        <summary><span class="zn">Zone 3</span><span class="zl">Zone Head</span><span class="zh">Name to be added</span><span class="chev" aria-hidden="true">▼</span></summary>
+        <div class="zbody"><p class="zempty">Districts will be added soon.</p></div>
+      </details>
+      <details class="zone z4">
+        <summary><span class="zn">Zone 4</span><span class="zl">Zone Head</span><span class="zh">Name to be added</span><span class="chev" aria-hidden="true">▼</span></summary>
+        <div class="zbody"><p class="zempty">Districts will be added soon.</p></div>
+      </details>
+      <details class="zone z5">
+        <summary><span class="zn">Zone 5</span><span class="zl">Zone Head</span><span class="zh">Name to be added</span><span class="chev" aria-hidden="true">▼</span></summary>
+        <div class="zbody"><p class="zempty">Districts will be added soon.</p></div>
+      </details>
+      <details class="zone z6">
+        <summary><span class="zn">Zone 6</span><span class="zl">Zone Head</span><span class="zh">Name to be added</span><span class="chev" aria-hidden="true">▼</span></summary>
+        <div class="zbody"><p class="zempty">Districts will be added soon.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="report">
+    <h2>Consolidated Data</h2>
+    <p class="sub">CLDP graduates and enrollees from every church, added up automatically. Zone 2 for now; other zones will appear as they are added.</p>
+        <div id="report-tools" hidden>
+      <p class="ctnote"><b>Edit mode.</b> Open a church above and tap Edit data. Changes are saved in this browser only. Use Export data to copy everything and send it to update the website for everyone.</p>
+      <div class="erow">
+        <button type="button" class="ebtn" data-act="export">Export data</button>
+        <button type="button" class="ebtn" data-act="import">Import data</button>
+        <button type="button" class="ebtn" data-act="reset">Reset to original</button>
+        <button type="button" class="ebtn" data-act="toggle-edit">Exit edit mode</button>
+      </div>
+      <textarea id="io-box" rows="6" hidden aria-label="Exported data"></textarea>
+      <div class="erow"><button type="button" class="ebtn pri" id="io-load" data-act="load" hidden>Load pasted data</button></div>
+      <p id="io-msg" role="status"></p>
+    </div>
+    <div class="rsum" id="report-summary"></div>
+    <details class="rdet">
+      <summary><span id="rdet-label">Show table by church</span></summary>
+      <div class="tw"><table class="ct" id="report-table"></table></div>
+      <p class="ctnote">Grad. = graduates, Enr. = enrollees, Total = graduates + enrollees.</p>
+    </details>
+  </section>
+
   <section id="contact">
     <h2>Contact</h2>
     <div class="card contact">
@@ -480,7 +643,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d5a94e; outline-offs
     <p class="note" id="copy-note" role="status"></p>
   </section>
 
-  <footer>Mindanao Region Discipleship Department. Based on the MINDR Discipleship Plans deck. Updated December 7, 2026.</footer>
+  <footer>Mindanao Region Discipleship Department. Based on the MINDR Discipleship Plans deck. Updated December 7, 2026. <button type="button" class="linkbtn" id="edit-toggle" data-act="toggle-edit">Edit mode</button></footer>
 </div>
 
 <script>
@@ -593,5 +756,440 @@ document.getElementById("copy").addEventListener("click", function () {
 });
 </script>
 
+
+<script>
+/* ============ CHURCH DATA ============
+   Names go inside the [ ] lists (grad = CLDP graduates, enr = enrollees).
+   Easiest way to change them: open the page, tap "Edit mode" at the bottom, then "Edit data" inside a church. */
+const DATA = {
+ "zones": [
+  {
+   "id": 2,
+   "name": "Zone 2",
+   "districts": [
+    {
+     "id": 1,
+     "name": "District 1",
+     "churches": [
+      {
+       "name": "Church of God Bannawag",
+       "head": "Anna Leah Jacob",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      },
+      {
+       "name": "Church of God Katidtuan",
+       "head": "",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      },
+      {
+       "name": "Church of God Lower Dado",
+       "head": "",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      },
+      {
+       "name": "Church of God Malanduage",
+       "head": "",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      },
+      {
+       "name": "Church of God New Luzon",
+       "head": "",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      },
+      {
+       "name": "Church of God Osias",
+       "head": "",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      },
+      {
+       "name": "Church of God Pigcawaran",
+       "head": "",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      },
+      {
+       "name": "Church of God Upper Paatan",
+       "head": "",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "name": "District 2",
+     "churches": [
+      {
+       "name": "Church of God Bagontapay",
+       "head": "Ptra. Imee Medrano",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      },
+      {
+       "name": "Church of God Kanibong",
+       "head": "Jonalyn V. Calamba",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      },
+      {
+       "name": "Church of God Katipunan",
+       "head": "Elenita M. Gaborno",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      },
+      {
+       "name": "Church of God Makilala",
+       "head": "Susan Bautista",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "name": "District 3",
+     "churches": [
+      {
+       "name": "Church of God Junction",
+       "head": "Faith G. Cabarubias",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      },
+      {
+       "name": "Church of God Kidapawan",
+       "head": "Joselyn Ganhinhin",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      },
+      {
+       "name": "Church of God Muan",
+       "head": "Jun Landas",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      },
+      {
+       "name": "Church of God Upper Manongol",
+       "head": "Criselda Molino",
+       "cldp": {
+        "1": {
+         "grad": [],
+         "enr": []
+        },
+        "2": {
+         "grad": [],
+         "enr": []
+        },
+        "3": {
+         "grad": [],
+         "enr": []
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+};
+(function () {
+  var KEY = "discipleship-data-v1", LV = ["1", "2", "3"];
+  var ls = null; try { ls = window.localStorage; } catch (e) {}
+  var editing = false, editKey = null;
+  try { editing = (window.sessionStorage.getItem("dpEdit") === "1") || location.hash === "#edit"; } catch (e) { editing = location.hash === "#edit"; }
+  try { var t = ls && ls.getItem(KEY); if (t) { var d = JSON.parse(t); if (d && d.zones) DATA.zones = d.zones; } } catch (e) {}
+  function persist() { try { ls.setItem(KEY, JSON.stringify({ zones: DATA.zones })); return true; } catch (e) { return false; } }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function names(a) { return a.length ? a.map(function (n) { return "<div>" + esc(n) + "</div>"; }).join("") : '<span class="none">—</span>'; }
+  function blank() { return { lv: { 1: { g: 0, e: 0, t: 0 }, 2: { g: 0, e: 0, t: 0 }, 3: { g: 0, e: 0, t: 0 } }, g: 0, e: 0, t: 0 }; }
+  function stats(c) {
+    var o = blank();
+    LV.forEach(function (l) {
+      var d = c.cldp[l] || { grad: [], enr: [] }, g = d.grad.length, e = d.enr.length;
+      o.lv[l] = { g: g, e: e, t: g + e }; o.g += g; o.e += e; o.t += g + e;
+    });
+    return o;
+  }
+  function churchHTML(c, key, open) {
+    var s = stats(c), body = "";
+    if (editKey === key) {
+      body = '<div class="cform"><label class="fl">Discipleship Head<input type="text" id="f-head" value="' + esc(c.head || "") + '"></label>';
+      LV.forEach(function (l) {
+        var d = c.cldp[l];
+        body += '<fieldset><legend>CLDP ' + l + '</legend><div class="ecols"><label class="fl">Graduates (one name per line)<textarea id="f-g-' + l + '" rows="4">' + esc(d.grad.join("\n")) +
+          '</textarea></label><label class="fl">Enrollees (one name per line)<textarea id="f-e-' + l + '" rows="4">' + esc(d.enr.join("\n")) + "</textarea></label></div></fieldset>";
+      });
+      body += '<div class="erow"><button type="button" class="ebtn pri" data-act="save" data-key="' + key + '">Save</button><button type="button" class="ebtn" data-act="cancel">Cancel</button></div></div>';
+    } else {
+      var rows = "";
+      LV.forEach(function (l) {
+        var d = c.cldp[l], x = s.lv[l];
+        rows += '<tr><th scope="row">CLDP ' + l + '</th><td class="n">' + x.g + '</td><td class="nm">' + names(d.grad) + '</td><td class="n">' + x.e + '</td><td class="nm">' + names(d.enr) + '</td><td class="n">' + x.t + "</td></tr>";
+      });
+      rows += '<tr class="tot"><th scope="row">All levels</th><td class="n">' + s.g + '</td><td></td><td class="n">' + s.e + '</td><td></td><td class="n">' + s.t + "</td></tr>";
+      body = '<div class="tw"><table class="ct"><thead><tr><th>Level</th><th class="n">Graduates</th><th>Graduate names</th><th class="n">Enrollees</th><th>Enrollee names</th><th class="n">Total</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="ctnote">Total = graduates + enrollees.</p>';
+      if (editing) body += '<div class="erow"><button type="button" class="ebtn pri" data-act="edit" data-key="' + key + '">Edit data</button></div>';
+    }
+    return '<details class="church" data-key="' + key + '"' + (open ? " open" : "") + "><summary><strong>" + esc(c.name) + "</strong><small>Discipleship Head: " + esc(c.head || "Name to be added") + '</small></summary><div class="cbody">' + body + "</div></details>";
+  }
+  function find(key) { var p = key.split("-"); var z = DATA.zones.filter(function (z) { return z.id == p[0]; })[0]; var d = z.districts.filter(function (d) { return d.id == p[1]; })[0]; return d.churches[+p[2]]; }
+  function add(a, s) { LV.forEach(function (l) { a.lv[l].g += s.lv[l].g; a.lv[l].e += s.lv[l].e; a.lv[l].t += s.lv[l].t; }); a.g += s.g; a.e += s.e; a.t += s.t; }
+  function cells(s) { return LV.map(function (l) { var x = s.lv[l]; return '<td class="n">' + x.g + '</td><td class="n">' + x.e + '</td><td class="n">' + x.t + "</td>"; }).join("") + '<td class="n"><b>' + s.t + "</b></td>"; }
+  function renderReport() {
+    var grand = blank(), body = "";
+    DATA.zones.forEach(function (z) {
+      var zt = blank();
+      z.districts.forEach(function (d) {
+        var dt = blank();
+        d.churches.forEach(function (c) { var s = stats(c); add(dt, s); body += '<tr><th scope="row">' + esc(c.name) + "</th>" + cells(s) + "</tr>"; });
+        body += '<tr class="dsub"><th scope="row">' + esc(z.name + " · " + d.name) + " total</th>" + cells(dt) + "</tr>"; add(zt, dt);
+      });
+      body += '<tr class="zgrand"><th scope="row">' + esc(z.name) + " total</th>" + cells(zt) + "</tr>"; add(grand, zt);
+    });
+    var h1 = '<tr><th rowspan="2">Church</th>' + LV.map(function (l) { return '<th colspan="3" class="n" style="text-align:center">CLDP ' + l + "</th>"; }).join("") + '<th rowspan="2" class="n">Grand total</th></tr>';
+    var h2 = "<tr>" + LV.map(function () { return '<th class="n">Grad.</th><th class="n">Enr.</th><th class="n">Total</th>'; }).join("") + "</tr>";
+    document.getElementById("report-table").innerHTML = "<thead>" + h1 + h2 + "</thead><tbody>" + body + "</tbody>";
+    document.getElementById("report-summary").innerHTML = LV.map(function (l) {
+      var x = grand.lv[l];
+      return '<article class="card"><h3>CLDP ' + l + "</h3><dl><dt>Graduates</dt><dd>" + x.g + "</dd><dt>Enrollees</dt><dd>" + x.e + '</dd><dt class="gt">Total</dt><dd class="gt">' + x.t + "</dd></dl></article>";
+    }).join("") + '<article class="card"><h3>All CLDP levels</h3><dl><dt>Graduates</dt><dd>' + grand.g + "</dd><dt>Enrollees</dt><dd>" + grand.e + '</dd><dt class="gt">Total</dt><dd class="gt">' + grand.t + "</dd></dl></article>";
+  }
+  function renderTools() {
+    var el = document.getElementById("report-tools"); if (!el) return;
+    el.hidden = !editing;
+    var tg = document.getElementById("edit-toggle"); if (tg) tg.textContent = editing ? "Exit edit mode" : "Edit mode";
+  }
+  function renderAll() {
+    var open = {}; document.querySelectorAll(".church[open]").forEach(function (e) { open[e.getAttribute("data-key")] = 1; });
+    if (editKey) open[editKey] = 1;
+    document.querySelectorAll(".chmount").forEach(function (el) {
+      var zid = el.getAttribute("data-d"), z = zid.split("-")[0], dd = zid.split("-")[1];
+      var zone = DATA.zones.filter(function (x) { return x.id == z; })[0]; if (!zone) return;
+      var dist = zone.districts.filter(function (x) { return x.id == dd; })[0]; if (!dist) return;
+      el.innerHTML = '<p class="chl">Churches · Discipleship Head</p><div class="churches">' + dist.churches.map(function (c, i) { var k = z + "-" + dd + "-" + i; return churchHTML(c, k, open[k]); }).join("") + "</div>";
+    });
+    renderReport(); renderTools();
+  }
+  function msg(t) { var m = document.getElementById("io-msg"); if (m) m.textContent = t; }
+  function setEditing(on) { editing = on; editKey = null; try { window.sessionStorage.setItem("dpEdit", on ? "1" : "0"); } catch (e) {} renderAll(); }
+  function lines(id) { return document.getElementById(id).value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean); }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-act]"); if (!b) return;
+    var act = b.getAttribute("data-act"), key = b.getAttribute("data-key");
+    if (act === "edit") { editKey = key; renderAll(); }
+    else if (act === "cancel") { editKey = null; renderAll(); }
+    else if (act === "save") {
+      var c = find(key); c.head = document.getElementById("f-head").value.trim();
+      LV.forEach(function (l) { c.cldp[l] = { grad: lines("f-g-" + l), enr: lines("f-e-" + l) }; });
+      var ok = persist(); editKey = null; renderAll(); msg(ok ? "Saved in this browser." : "Could not save in this browser. Use Export data to keep a copy.");
+    }
+    else if (act === "toggle-edit") { setEditing(!editing); }
+    else if (act === "export") {
+      var box = document.getElementById("io-box"), txt = JSON.stringify({ zones: DATA.zones }, null, 1);
+      box.hidden = false; box.value = txt; box.select();
+      try { navigator.clipboard.writeText(txt).then(function () { msg("Data copied. Paste it into a message to send it, or into a note to keep it."); }, function () { msg("Select the text below and copy it."); }); } catch (e) { msg("Select the text below and copy it."); }
+    }
+    else if (act === "import") { var bx = document.getElementById("io-box"); bx.hidden = false; bx.value = ""; bx.focus(); document.getElementById("io-load").hidden = false; msg("Paste exported data in the box, then tap Load pasted data."); }
+    else if (act === "load") {
+      try { var d = JSON.parse(document.getElementById("io-box").value); if (!d.zones) throw 0; DATA.zones = d.zones; persist(); renderAll(); msg("Data loaded."); document.getElementById("io-box").hidden = true; document.getElementById("io-load").hidden = true; }
+      catch (e) { msg("That text is not valid exported data."); }
+    }
+    else if (act === "reset") {
+      if (b.getAttribute("data-sure") !== "1") { b.setAttribute("data-sure", "1"); b.textContent = "Tap again to erase edits"; return; }
+      try { ls.removeItem(KEY); } catch (e) {} location.reload();
+    }
+  });
+  window.addEventListener("hashchange", function () { if (location.hash === "#edit") setEditing(true); });
+  renderAll();
+})();
+</script>
+<script>
+(function(){var d=document.querySelector(".rdet"),l=document.getElementById("rdet-label");if(d&&l)d.addEventListener("toggle",function(){l.textContent=d.open?"Hide table by church":"Show table by church";});})();
+</script>
 </body>
 </html>
