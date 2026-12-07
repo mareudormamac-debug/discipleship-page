@@ -291,6 +291,14 @@ table.ct .none { color: var(--muted); }
 .ebtn { font: inherit; font-size: .9rem; font-weight: 600; min-height: 2.5rem; padding: .4rem .9rem; border-radius: .3rem; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
 .ebtn.pri { background: var(--cta); border-color: var(--cta); color: #fff; }
 .ebtn:focus-visible, .linkbtn:focus-visible { outline: 3px solid var(--cta-ring); outline-offset: 2px; }
+.yr { display: grid; gap: .4rem; }
+.yr + .yr { margin-top: .4rem; padding-top: .6rem; border-top: 1px dashed var(--line); }
+.yh { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; }
+.yh::before { content: "Year "; color: var(--muted); font-weight: 500; font-size: .85rem; }
+#report-year { margin-bottom: .75rem; max-width: 12rem; }
+#report-year select, #add-year { font: inherit; font-size: .95rem; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: .3rem; padding: .5rem .6rem; min-height: 2.5rem; }
+#add-year { width: 7rem; }
+
 .rdet { display: grid; gap: .6rem; }
 .rdet > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2.75rem; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--surface); color: var(--fg); font-weight: 600; }
 .rdet > summary::-webkit-details-marker { display: none; }
@@ -610,17 +618,19 @@ a:focus-visible, button:focus-visible { outline: 3px solid #d5a94e; outline-offs
     <h2>Consolidated Data</h2>
     <p class="sub">CLDP graduates and enrollees from every church, added up automatically. Zone 2 for now; other zones will appear as they are added.</p>
         <div id="report-tools" hidden>
-      <p class="ctnote"><b>Edit mode.</b> Open a church above and tap Edit data. Changes are saved in this browser only. Use Export data to copy everything and send it to update the website for everyone.</p>
+      <p class="ctnote"><b>Edit mode.</b> Open a church above and tap Edit under a year. Changes are saved in this browser only. Use Export data to copy everything and send it to update the website for everyone.</p>
       <div class="erow">
         <button type="button" class="ebtn" data-act="export">Export data</button>
         <button type="button" class="ebtn" data-act="import">Import data</button>
         <button type="button" class="ebtn" data-act="reset">Reset to original</button>
         <button type="button" class="ebtn" data-act="toggle-edit">Exit edit mode</button>
       </div>
+      <div class="erow"><input type="number" id="add-year" min="2000" max="2100" placeholder="e.g. 2027" aria-label="Year to add"><button type="button" class="ebtn" data-act="addyear">Add year</button></div>
       <textarea id="io-box" rows="6" hidden aria-label="Exported data"></textarea>
       <div class="erow"><button type="button" class="ebtn pri" id="io-load" data-act="load" hidden>Load pasted data</button></div>
       <p id="io-msg" role="status"></p>
     </div>
+    <div id="report-year"></div>
     <div class="rsum" id="report-summary"></div>
     <details class="rdet">
       <summary><span id="rdet-label">Show table by church</span></summary>
@@ -759,8 +769,8 @@ document.getElementById("copy").addEventListener("click", function () {
 
 <script>
 /* ============ CHURCH DATA ============
-   Names go inside the [ ] lists (grad = CLDP graduates, enr = enrollees).
-   Easiest way to change them: open the page, tap "Edit mode" at the bottom, then "Edit data" inside a church. */
+   Names go inside the [ ] lists, grouped by year (grad = CLDP graduates, enr = enrollees).
+   Easiest way to change them: open the page, tap "Edit mode" at the bottom, then "Edit data" under a year inside a church. */
 const DATA = {
  "zones": [
   {
@@ -774,144 +784,160 @@ const DATA = {
       {
        "name": "Church of God Bannawag",
        "head": "Anna Leah Jacob",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       },
       {
        "name": "Church of God Katidtuan",
        "head": "",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       },
       {
        "name": "Church of God Lower Dado",
        "head": "",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       },
       {
        "name": "Church of God Malanduage",
        "head": "",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       },
       {
        "name": "Church of God New Luzon",
        "head": "",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       },
       {
        "name": "Church of God Osias",
        "head": "",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       },
       {
        "name": "Church of God Pigcawaran",
        "head": "",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       },
       {
        "name": "Church of God Upper Paatan",
        "head": "",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       }
@@ -924,72 +950,80 @@ const DATA = {
       {
        "name": "Church of God Bagontapay",
        "head": "Ptra. Imee Medrano",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       },
       {
        "name": "Church of God Kanibong",
        "head": "Jonalyn V. Calamba",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       },
       {
        "name": "Church of God Katipunan",
        "head": "Elenita M. Gaborno",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       },
       {
        "name": "Church of God Makilala",
        "head": "Susan Bautista",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       }
@@ -1002,72 +1036,80 @@ const DATA = {
       {
        "name": "Church of God Junction",
        "head": "Faith G. Cabarubias",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       },
       {
        "name": "Church of God Kidapawan",
        "head": "Joselyn Ganhinhin",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       },
       {
        "name": "Church of God Muan",
        "head": "Jun Landas",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       },
       {
        "name": "Church of God Upper Manongol",
        "head": "Criselda Molino",
-       "cldp": {
-        "1": {
-         "grad": [],
-         "enr": []
-        },
-        "2": {
-         "grad": [],
-         "enr": []
-        },
-        "3": {
-         "grad": [],
-         "enr": []
+       "years": {
+        "2026": {
+         "1": {
+          "grad": [],
+          "enr": []
+         },
+         "2": {
+          "grad": [],
+          "enr": []
+         },
+         "3": {
+          "grad": [],
+          "enr": []
+         }
         }
        }
       }
@@ -1075,58 +1117,84 @@ const DATA = {
     }
    ]
   }
+ ],
+ "years": [
+  2026
  ]
 };
 (function () {
-  var KEY = "discipleship-data-v1", LV = ["1", "2", "3"];
+  var KEY = "discipleship-data-v2", LV = ["1", "2", "3"], repYear = "all";
   var ls = null; try { ls = window.localStorage; } catch (e) {}
   var editing = false, editKey = null;
   try { editing = (window.sessionStorage.getItem("dpEdit") === "1") || location.hash === "#edit"; } catch (e) { editing = location.hash === "#edit"; }
-  try { var t = ls && ls.getItem(KEY); if (t) { var d = JSON.parse(t); if (d && d.zones) DATA.zones = d.zones; } } catch (e) {}
-  function persist() { try { ls.setItem(KEY, JSON.stringify({ zones: DATA.zones })); return true; } catch (e) { return false; } }
+  function migrate() {
+    DATA.zones.forEach(function (z) { z.districts.forEach(function (d) { d.churches.forEach(function (c) {
+      if (c.cldp) { c.years = c.years || {}; c.years["2026"] = c.cldp; delete c.cldp; }
+      c.years = c.years || {};
+    }); }); });
+    DATA.years = (DATA.years && DATA.years.length ? DATA.years : [2026]).map(Number).sort(function (a, b) { return a - b; });
+  }
+  try { var t = ls && ls.getItem(KEY); if (t) { var d0 = JSON.parse(t); if (d0 && d0.zones) { DATA.zones = d0.zones; DATA.years = d0.years; } } } catch (e) {}
+  migrate();
+  function persist() { try { ls.setItem(KEY, JSON.stringify({ zones: DATA.zones, years: DATA.years })); return true; } catch (e) { return false; } }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function names(a) { return a.length ? a.map(function (n) { return "<div>" + esc(n) + "</div>"; }).join("") : '<span class="none">—</span>'; }
   function blank() { return { lv: { 1: { g: 0, e: 0, t: 0 }, 2: { g: 0, e: 0, t: 0 }, 3: { g: 0, e: 0, t: 0 } }, g: 0, e: 0, t: 0 }; }
-  function stats(c) {
+  function yd(c, y) {
+    if (!c.years[y]) c.years[y] = {};
+    LV.forEach(function (l) { if (!c.years[y][l]) c.years[y][l] = { grad: [], enr: [] }; });
+    return c.years[y];
+  }
+  function stats(c, ys) {
     var o = blank();
-    LV.forEach(function (l) {
-      var d = c.cldp[l] || { grad: [], enr: [] }, g = d.grad.length, e = d.enr.length;
-      o.lv[l] = { g: g, e: e, t: g + e }; o.g += g; o.e += e; o.t += g + e;
+    ys.forEach(function (y) {
+      var d = yd(c, y);
+      LV.forEach(function (l) {
+        var g = d[l].grad.length, e = d[l].enr.length;
+        o.lv[l].g += g; o.lv[l].e += e; o.lv[l].t += g + e; o.g += g; o.e += e; o.t += g + e;
+      });
     });
     return o;
   }
-  function churchHTML(c, key, open) {
-    var s = stats(c), body = "";
-    if (editKey === key) {
+  function yearBlock(c, key, y) {
+    var s = stats(c, [y]), body = "", ek = key + "|" + y;
+    if (editKey === ek) {
+      var d = yd(c, y);
       body = '<div class="cform"><label class="fl">Discipleship Head<input type="text" id="f-head" value="' + esc(c.head || "") + '"></label>';
       LV.forEach(function (l) {
-        var d = c.cldp[l];
-        body += '<fieldset><legend>CLDP ' + l + '</legend><div class="ecols"><label class="fl">Graduates (one name per line)<textarea id="f-g-' + l + '" rows="4">' + esc(d.grad.join("\n")) +
-          '</textarea></label><label class="fl">Enrollees (one name per line)<textarea id="f-e-' + l + '" rows="4">' + esc(d.enr.join("\n")) + "</textarea></label></div></fieldset>";
+        body += '<fieldset><legend>CLDP ' + l + '</legend><div class="ecols"><label class="fl">Graduates (one name per line)<textarea id="f-g-' + l + '" rows="4">' + esc(d[l].grad.join("\n")) +
+          '</textarea></label><label class="fl">Enrollees (one name per line)<textarea id="f-e-' + l + '" rows="4">' + esc(d[l].enr.join("\n")) + "</textarea></label></div></fieldset>";
       });
-      body += '<div class="erow"><button type="button" class="ebtn pri" data-act="save" data-key="' + key + '">Save</button><button type="button" class="ebtn" data-act="cancel">Cancel</button></div></div>';
+      body += '<div class="erow"><button type="button" class="ebtn pri" data-act="save" data-key="' + key + '" data-year="' + y + '">Save ' + y + '</button><button type="button" class="ebtn" data-act="cancel">Cancel</button></div></div>';
     } else {
-      var rows = "";
+      var d2 = yd(c, y), rows = "";
       LV.forEach(function (l) {
-        var d = c.cldp[l], x = s.lv[l];
-        rows += '<tr><th scope="row">CLDP ' + l + '</th><td class="n">' + x.g + '</td><td class="nm">' + names(d.grad) + '</td><td class="n">' + x.e + '</td><td class="nm">' + names(d.enr) + '</td><td class="n">' + x.t + "</td></tr>";
+        var x = s.lv[l];
+        rows += '<tr><th scope="row">CLDP ' + l + '</th><td class="n">' + x.g + '</td><td class="nm">' + names(d2[l].grad) + '</td><td class="n">' + x.e + '</td><td class="nm">' + names(d2[l].enr) + '</td><td class="n">' + x.t + "</td></tr>";
       });
       rows += '<tr class="tot"><th scope="row">All levels</th><td class="n">' + s.g + '</td><td></td><td class="n">' + s.e + '</td><td></td><td class="n">' + s.t + "</td></tr>";
-      body = '<div class="tw"><table class="ct"><thead><tr><th>Level</th><th class="n">Graduates</th><th>Graduate names</th><th class="n">Enrollees</th><th>Enrollee names</th><th class="n">Total</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="ctnote">Total = graduates + enrollees.</p>';
-      if (editing) body += '<div class="erow"><button type="button" class="ebtn pri" data-act="edit" data-key="' + key + '">Edit data</button></div>';
+      body = '<div class="tw"><table class="ct"><thead><tr><th>Level</th><th class="n">Graduates</th><th>Graduate names</th><th class="n">Enrollees</th><th>Enrollee names</th><th class="n">Total</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+      if (editing) body += '<div class="erow"><button type="button" class="ebtn pri" data-act="edit" data-key="' + key + '" data-year="' + y + '">Edit ' + y + " data</button></div>";
     }
-    return '<details class="church" data-key="' + key + '"' + (open ? " open" : "") + "><summary><strong>" + esc(c.name) + "</strong><small>Discipleship Head: " + esc(c.head || "Name to be added") + '</small></summary><div class="cbody">' + body + "</div></details>";
+    return '<section class="yr"><h4 class="yh">' + y + "</h4>" + body + "</section>";
+  }
+  function churchHTML(c, key, open) {
+    return '<details class="church" data-key="' + key + '"' + (open ? " open" : "") + "><summary><strong>" + esc(c.name) + "</strong><small>Discipleship Head: " + esc(c.head || "Name to be added") +
+      '</small></summary><div class="cbody">' + DATA.years.map(function (y) { return yearBlock(c, key, y); }).join("") + '<p class="ctnote">Total = graduates + enrollees.</p></div></details>';
   }
   function find(key) { var p = key.split("-"); var z = DATA.zones.filter(function (z) { return z.id == p[0]; })[0]; var d = z.districts.filter(function (d) { return d.id == p[1]; })[0]; return d.churches[+p[2]]; }
   function add(a, s) { LV.forEach(function (l) { a.lv[l].g += s.lv[l].g; a.lv[l].e += s.lv[l].e; a.lv[l].t += s.lv[l].t; }); a.g += s.g; a.e += s.e; a.t += s.t; }
   function cells(s) { return LV.map(function (l) { var x = s.lv[l]; return '<td class="n">' + x.g + '</td><td class="n">' + x.e + '</td><td class="n">' + x.t + "</td>"; }).join("") + '<td class="n"><b>' + s.t + "</b></td>"; }
   function renderReport() {
-    var grand = blank(), body = "";
+    var ys = repYear === "all" ? DATA.years.slice() : [Number(repYear)], grand = blank(), body = "";
+    var sel = '<label class="fl">Year<select id="rep-year"><option value="all"' + (repYear === "all" ? " selected" : "") + ">All years</option>" +
+      DATA.years.map(function (y) { return '<option value="' + y + '"' + (String(y) === String(repYear) ? " selected" : "") + ">" + y + "</option>"; }).join("") + "</select></label>";
+    document.getElementById("report-year").innerHTML = sel;
     DATA.zones.forEach(function (z) {
       var zt = blank();
       z.districts.forEach(function (d) {
         var dt = blank();
-        d.churches.forEach(function (c) { var s = stats(c); add(dt, s); body += '<tr><th scope="row">' + esc(c.name) + "</th>" + cells(s) + "</tr>"; });
+        d.churches.forEach(function (c) { var s = stats(c, ys); add(dt, s); body += '<tr><th scope="row">' + esc(c.name) + "</th>" + cells(s) + "</tr>"; });
         body += '<tr class="dsub"><th scope="row">' + esc(z.name + " · " + d.name) + " total</th>" + cells(dt) + "</tr>"; add(zt, dt);
       });
       body += '<tr class="zgrand"><th scope="row">' + esc(z.name) + " total</th>" + cells(zt) + "</tr>"; add(grand, zt);
@@ -1146,7 +1214,7 @@ const DATA = {
   }
   function renderAll() {
     var open = {}; document.querySelectorAll(".church[open]").forEach(function (e) { open[e.getAttribute("data-key")] = 1; });
-    if (editKey) open[editKey] = 1;
+    if (editKey) open[editKey.split("|")[0]] = 1;
     document.querySelectorAll(".chmount").forEach(function (el) {
       var zid = el.getAttribute("data-d"), z = zid.split("-")[0], dd = zid.split("-")[1];
       var zone = DATA.zones.filter(function (x) { return x.id == z; })[0]; if (!zone) return;
@@ -1158,25 +1226,33 @@ const DATA = {
   function msg(t) { var m = document.getElementById("io-msg"); if (m) m.textContent = t; }
   function setEditing(on) { editing = on; editKey = null; try { window.sessionStorage.setItem("dpEdit", on ? "1" : "0"); } catch (e) {} renderAll(); }
   function lines(id) { return document.getElementById(id).value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean); }
+  document.addEventListener("change", function (ev) { if (ev.target.id === "rep-year") { repYear = ev.target.value; renderReport(); } });
   document.addEventListener("click", function (ev) {
     var b = ev.target.closest("[data-act]"); if (!b) return;
-    var act = b.getAttribute("data-act"), key = b.getAttribute("data-key");
-    if (act === "edit") { editKey = key; renderAll(); }
+    var act = b.getAttribute("data-act"), key = b.getAttribute("data-key"), yr = b.getAttribute("data-year");
+    if (act === "edit") { editKey = key + "|" + yr; renderAll(); }
     else if (act === "cancel") { editKey = null; renderAll(); }
     else if (act === "save") {
       var c = find(key); c.head = document.getElementById("f-head").value.trim();
-      LV.forEach(function (l) { c.cldp[l] = { grad: lines("f-g-" + l), enr: lines("f-e-" + l) }; });
+      var d = yd(c, yr); LV.forEach(function (l) { d[l] = { grad: lines("f-g-" + l), enr: lines("f-e-" + l) }; });
       var ok = persist(); editKey = null; renderAll(); msg(ok ? "Saved in this browser." : "Could not save in this browser. Use Export data to keep a copy.");
+    }
+    else if (act === "addyear") {
+      var v = parseInt(document.getElementById("add-year").value, 10);
+      if (!(v >= 2000 && v <= 2100)) { msg("Type a year between 2000 and 2100."); return; }
+      if (DATA.years.indexOf(v) >= 0) { msg(v + " is already added."); return; }
+      DATA.years.push(v); DATA.years.sort(function (a, b) { return a - b; }); persist(); renderAll(); msg(v + " added. Open a church to enter its names.");
+      document.getElementById("add-year").value = "";
     }
     else if (act === "toggle-edit") { setEditing(!editing); }
     else if (act === "export") {
-      var box = document.getElementById("io-box"), txt = JSON.stringify({ zones: DATA.zones }, null, 1);
+      var box = document.getElementById("io-box"), txt = JSON.stringify({ zones: DATA.zones, years: DATA.years }, null, 1);
       box.hidden = false; box.value = txt; box.select();
       try { navigator.clipboard.writeText(txt).then(function () { msg("Data copied. Paste it into a message to send it, or into a note to keep it."); }, function () { msg("Select the text below and copy it."); }); } catch (e) { msg("Select the text below and copy it."); }
     }
     else if (act === "import") { var bx = document.getElementById("io-box"); bx.hidden = false; bx.value = ""; bx.focus(); document.getElementById("io-load").hidden = false; msg("Paste exported data in the box, then tap Load pasted data."); }
     else if (act === "load") {
-      try { var d = JSON.parse(document.getElementById("io-box").value); if (!d.zones) throw 0; DATA.zones = d.zones; persist(); renderAll(); msg("Data loaded."); document.getElementById("io-box").hidden = true; document.getElementById("io-load").hidden = true; }
+      try { var dd = JSON.parse(document.getElementById("io-box").value); if (!dd.zones) throw 0; DATA.zones = dd.zones; DATA.years = dd.years; migrate(); persist(); renderAll(); msg("Data loaded."); document.getElementById("io-box").hidden = true; document.getElementById("io-load").hidden = true; }
       catch (e) { msg("That text is not valid exported data."); }
     }
     else if (act === "reset") {
